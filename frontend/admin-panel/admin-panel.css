@@ -1,0 +1,383 @@
+/* ====================================================================
+   AURORA LEDGER — COMPLIANCE COMMAND CENTRE STYLES
+   Design System: Porcelain Architect & Cipher Obsidian
+   Layout: Sidebar Command Architecture (1366x768 & 1920x1080)
+   ==================================================================== */
+
+.admin-command-shell {
+  display: flex;
+  min-height: calc(100vh - 35px);
+  width: 100%;
+  background-color: var(--bg-body);
+}
+
+/* Zone 1: Left Command Sidebar */
+.admin-sidebar {
+  width: 270px;
+  min-width: 270px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem 1rem;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  z-index: 100;
+}
+
+.admin-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 1rem;
+}
+
+.admin-auditor-profile {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.auditor-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brand-secondary);
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.auditor-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.auditor-email {
+  font-size: 0.725rem;
+  font-family: var(--font-mono);
+  color: var(--brand-primary);
+  font-weight: 600;
+  margin-top: 0.15rem;
+  margin-bottom: 0.65rem;
+}
+
+/* Sidebar Vertical Navigation Tabs */
+.admin-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.admin-sidebar-nav .tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  font-size: 0.825rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: var(--transition-fast);
+  width: 100%;
+}
+
+.admin-sidebar-nav .tab-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.admin-sidebar-nav .tab-btn.active {
+  background: var(--brand-primary-soft);
+  color: var(--brand-primary);
+  border-color: rgba(30, 64, 175, 0.2);
+  font-weight: 700;
+}
+
+.admin-sidebar-nav .tab-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.admin-sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Zone 2: Main Operational Area */
+.admin-main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.admin-top-bar {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-card);
+  padding: 0.75rem 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+.admin-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.825rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.admin-breadcrumb-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.admin-workspace-content {
+  padding: 1.75rem;
+  flex: 1;
+  max-width: 1400px;
+  width: 100%;
+}
+
+/* Executive KPI Micro-Bar */
+.admin-kpi-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* KPI Card Left Accents */
+.stat-card.glass-card-lavender { border-left: 3px solid var(--brand-primary) !important; }
+.stat-card.glass-card-sage { border-left: 3px solid var(--brand-secondary) !important; }
+.stat-card.glass-card-periwinkle { border-left: 3px solid var(--brand-periwinkle) !important; }
+.stat-card.glass-card-neutral { border-left: 3px solid var(--border-card) !important; }
+.stat-card.glass-card-rose { border-left: 3px solid var(--brand-rose) !important; }
+
+/* Compatibility aliases */
+.stat-card.glass-card-blue { border-left: 3px solid var(--brand-primary) !important; }
+.stat-card.glass-card-teal { border-left: 3px solid var(--brand-secondary) !important; }
+.stat-card.glass-card-steel { border-left: 3px solid var(--brand-periwinkle) !important; }
+
+/* Studio Panel & Dry-Run Preview */
+.studio-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm), inset 0 1px 0 var(--border-glass);
+  position: relative;
+  overflow: hidden;
+}
+
+.studio-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--brand-primary);
+}
+
+.studio-actions-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.dry-run-preview-box {
+  background: #0B0F19;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F8FAFC;
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.35rem;
+  margin-top: 1.25rem;
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-sans);
+}
+
+.dry-run-preview-box p {
+  color: #94A3B8 !important;
+  margin-top: 0.4rem;
+  line-height: 1.5;
+}
+
+.dry-run-preview-box strong {
+  color: var(--brand-primary);
+}
+
+.audit-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+/* User Data Inspection Drawer / Split Panel */
+#userDataInspectionPanel {
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--brand-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Admin Panel Dark Theme Overrides */
+[data-theme="dark"] .admin-sidebar {
+  background: #0E1424;
+  border-right-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .admin-top-bar {
+  background: rgba(17, 24, 39, 0.95);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .dry-run-preview-box {
+  background: #050811;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Firebase Admin Authentication Gate Overlay */
+.admin-auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(11, 15, 25, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.admin-auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 2rem;
+}
+
+.admin-auth-header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-auth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(124, 58, 237, 0.12);
+  color: var(--brand-primary);
+  margin-bottom: 0.85rem;
+}
+
+.admin-auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.admin-auth-divider::before,
+.admin-auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.admin-auth-error {
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  color: #B91C1C;
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.9rem;
+  font-size: 0.825rem;
+  margin-bottom: 1rem;
+  line-height: 1.45;
+}
+
+[data-theme="dark"] .admin-auth-error {
+  color: #FCA5A5;
+}
+
+.admin-auth-setup-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.admin-auth-provider-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+[data-theme="dark"] .admin-auth-provider-pill {
+  color: #6EE7B7;
+}

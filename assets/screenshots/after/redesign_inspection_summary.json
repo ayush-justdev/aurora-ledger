@@ -1,0 +1,656 @@
+{
+  "timestamp": "2026-11-15T09:30:55.713Z",
+  "viewportsTested": [
+    "1366x768",
+    "1920x1080"
+  ],
+  "sections": {
+    "hub": {
+      "1366x768": {
+        "title": "AURORA LEDGER — Privacy Compliance & Data Governance Platform",
+        "heroTitle": "Automated Right to Be Forgotten\nCompliance Engine",
+        "heroBadge": "GDPR ARTICLE 17 • ENTERPRISE PRIVACY ARCHITECTURE",
+        "portalCards": [
+          {
+            "title": "End-User Privacy Portal",
+            "btnText": "Launch User Portal\n→",
+            "href": "user-portal/index.html"
+          },
+          {
+            "title": "Compliance Admin Panel",
+            "btnText": "Launch Compliance Admin Panel\n→",
+            "href": "admin-panel/index.html"
+          }
+        ],
+        "personasCount": 10,
+        "personasSample": [
+          {
+            "name": "Alice Ephemeral",
+            "role": "USER",
+            "active": true
+          },
+          {
+            "name": "Bob Longterm",
+            "role": "USER",
+            "active": false
+          },
+          {
+            "name": "Charlie Disputed",
+            "role": "USER",
+            "active": false
+          }
+        ],
+        "activeDisplay": "Active Persona:\nAlice Ephemeral\nUSER\nSign Out",
+        "hasHorizontalScroll": false,
+        "scrollWidth": 1351,
+        "innerWidth": 1366,
+        "brokenImgs": [],
+        "screenshot": "hub_1366x768.png"
+      },
+      "1920x1080": {
+        "title": "AURORA LEDGER — Privacy Compliance & Data Governance Platform",
+        "heroTitle": "Automated Right to Be Forgotten\nCompliance Engine",
+        "heroBadge": "GDPR ARTICLE 17 • ENTERPRISE PRIVACY ARCHITECTURE",
+        "portalCards": [
+          {
+            "title": "End-User Privacy Portal",
+            "btnText": "Launch User Portal\n→",
+            "href": "user-portal/index.html"
+          },
+          {
+            "title": "Compliance Admin Panel",
+            "btnText": "Launch Compliance Admin Panel\n→",
+            "href": "admin-panel/index.html"
+          }
+        ],
+        "personasCount": 10,
+        "personasSample": [
+          {
+            "name": "Alice Ephemeral",
+            "role": "USER",
+            "active": true
+          },
+          {
+            "name": "Bob Longterm",
+            "role": "USER",
+            "active": false
+          },
+          {
+            "name": "Charlie Disputed",
+            "role": "USER",
+            "active": false
+          }
+        ],
+        "activeDisplay": "Active Persona:\nAlice Ephemeral\nUSER\nSign Out",
+        "hasHorizontalScroll": false,
+        "scrollWidth": 1905,
+        "innerWidth": 1920,
+        "brokenImgs": [],
+        "screenshot": "hub_1920x1080.png"
+      }
+    },
+    "userPortal": {
+      "1366x768": {
+        "dashboard": {
+          "userName": "Alice Ephemeral",
+          "userEmail": "alice.ephemeral@test.local",
+          "userStatus": "ACTIVE",
+          "dataCountBadge": "3 RECORDS",
+          "dataRowsCount": 3,
+          "dataRowsSample": [
+            [
+              "#1",
+              "BROWSING_HISTORY\nWeb Page Activity Logs",
+              "Visited Product Page #404 (Wireless Keyboard)",
+              "10/10/2026",
+              "10 Days\nGDPR Recital 39 (Data Minimization)",
+              "ACTIVE"
+            ],
+            [
+              "#2",
+              "SEARCH_HISTORY\nIn-App Query Records",
+              "Searched for \"mechanical keyboard quiet\"",
+              "10/10/2026",
+              "10 Days\nGDPR Recital 39 (Data Minimization)",
+              "ACTIVE"
+            ],
+            [
+              "#3",
+              "WISHLIST\nSaved Consumer Favourites",
+              "Saved item: USB-C Fast Charger 65W",
+              "10/15/2026",
+              "3 Days\nConsent-based Marketing Policy",
+              "ACTIVE"
+            ]
+          ],
+          "requestsBadge": "1 REQUESTS",
+          "reqCardsCount": 1,
+          "hasHorizontalScroll": false,
+          "scrollWidth": 1351,
+          "innerWidth": 1366,
+          "overflowingHeaders": []
+        },
+        "modal": {
+          "isOpen": true,
+          "modalTitle": "Submit Right to Be Forgotten Request",
+          "hasTextarea": true,
+          "rect": {
+            "top": 110.953125,
+            "left": 375.5,
+            "width": 600,
+            "height": 546.078125
+          },
+          "isCentered": true
+        },
+        "screenshots": {
+          "dashboard": "user_portal_dash_1366x768.png",
+          "modal": "user_portal_modal_1366x768.png"
+        }
+      },
+      "1920x1080": {
+        "dashboard": {
+          "userName": "Alice Ephemeral",
+          "userEmail": "alice.ephemeral@test.local",
+          "userStatus": "ACTIVE",
+          "dataCountBadge": "3 RECORDS",
+          "dataRowsCount": 3,
+          "dataRowsSample": [
+            [
+              "#1",
+              "BROWSING_HISTORY\nWeb Page Activity Logs",
+              "Visited Product Page #404 (Wireless Keyboard)",
+              "10/10/2026",
+              "10 Days\nGDPR Recital 39 (Data Minimization)",
+              "ACTIVE"
+            ],
+            [
+              "#2",
+              "SEARCH_HISTORY\nIn-App Query Records",
+              "Searched for \"mechanical keyboard quiet\"",
+              "10/10/2026",
+              "10 Days\nGDPR Recital 39 (Data Minimization)",
+              "ACTIVE"
+            ],
+            [
+              "#3",
+              "WISHLIST\nSaved Consumer Favourites",
+              "Saved item: USB-C Fast Charger 65W",
+              "10/15/2026",
+              "3 Days\nConsent-based Marketing Policy",
+              "ACTIVE"
+            ]
+          ],
+          "requestsBadge": "1 REQUESTS",
+          "reqCardsCount": 1,
+          "hasHorizontalScroll": false,
+          "scrollWidth": 1905,
+          "innerWidth": 1920,
+          "overflowingHeaders": []
+        },
+        "modal": {
+          "isOpen": true,
+          "modalTitle": "Submit Right to Be Forgotten Request",
+          "hasTextarea": true,
+          "rect": {
+            "top": 266.953125,
+            "left": 652.5,
+            "width": 600,
+            "height": 546.078125
+          },
+          "isCentered": true
+        },
+        "screenshots": {
+          "dashboard": "user_portal_dash_1920x1080.png",
+          "modal": "user_portal_modal_1920x1080.png"
+        }
+      }
+    },
+    "adminPanel": {
+      "1366x768": {
+        "dashboard": {
+          "adminName": "Marcus Vance",
+          "adminEmail": "marcus.vance@aurora.local",
+          "kpis": {
+            "totalRequests": "2",
+            "approvedItems": "3",
+            "retainedItems": "3",
+            "purgedItems": "0",
+            "activeHolds": "2"
+          },
+          "requestsCount": 2,
+          "requestsSample": [
+            [
+              "#23",
+              "Alice Ephemeral\nalice.ephemeral@test.local",
+              "11/10/2026",
+              "PENDING",
+              "0 Appr\n•\n0 Ret\n•\n0 Purg",
+              "Inspect in Studio →"
+            ],
+            [
+              "#1",
+              "Evan Mixed\nevan.mixed@test.local",
+              "11/2/2026",
+              "PROCESSING",
+              "3 Appr\n•\n3 Ret\n•\n0 Purg",
+              "Active in Studio"
+            ]
+          ],
+          "hasHorizontalScroll": false,
+          "scrollWidth": 1351,
+          "innerWidth": 1366
+        },
+        "users": {
+          "count": 10,
+          "sample": [
+            [
+              "#1",
+              "Alice Ephemeral",
+              "alice.ephemeral@test.local",
+              "USER",
+              "ACTIVE",
+              "Data Subject (0 personal records)",
+              "Inspect Data Footprint →"
+            ],
+            [
+              "#2",
+              "Bob Longterm",
+              "bob.longterm@test.local",
+              "USER",
+              "ACTIVE",
+              "Data Subject (0 personal records)",
+              "Inspect Data Footprint →"
+            ],
+            [
+              "#3",
+              "Charlie Disputed",
+              "charlie.disputed@test.local",
+              "USER",
+              "ACTIVE",
+              "Data Subject (0 personal records)",
+              "Inspect Data Footprint →"
+            ]
+          ]
+        },
+        "userFootprint": {
+          "isOpen": true,
+          "rowCount": 3,
+          "sample": [
+            [
+              "#1",
+              "BROWSING_HISTORY",
+              "Visited Product Page #404 (Wireless Keyboard)",
+              "10/10/2026",
+              "10 Days\nGDPR Recital 39 (Data Minimization)",
+              "ACTIVE",
+              "None (Free)"
+            ],
+            [
+              "#2",
+              "SEARCH_HISTORY",
+              "Searched for \"mechanical keyboard quiet\"",
+              "10/10/2026",
+              "10 Days\nGDPR Recital 39 (Data Minimization)",
+              "ACTIVE",
+              "None (Free)"
+            ]
+          ]
+        },
+        "rules": {
+          "count": 9,
+          "sample": [
+            [
+              "ADDRESS",
+              "Physical Postal Address\nPhysical dispatch audit",
+              "SENSITIVE",
+              "365 Days",
+              "Fulfillment & Warranty Verification",
+              "Physical dispatch audit",
+              "Edit Policy"
+            ],
+            [
+              "BROWSING_HISTORY",
+              "Web Page Activity Logs\nWebsite performance analytics",
+              "STANDARD",
+              "10 Days",
+              "GDPR Recital 39 (Data Minimization)",
+              "Website performance analytics",
+              "Edit Policy"
+            ],
+            [
+              "DATE_OF_BIRTH",
+              "Date of Birth\nMinor protection compliance",
+              "SENSITIVE",
+              "365 Days",
+              "Statutory Age Verification",
+              "Minor protection compliance",
+              "Edit Policy"
+            ]
+          ]
+        },
+        "ruleModal": {
+          "isOpen": true,
+          "title": "Configure Statutory Retention — BROWSING_HISTORY",
+          "rect": {
+            "top": 153.6875,
+            "left": 375.5,
+            "width": 600,
+            "height": 460.609375
+          }
+        },
+        "holds": {
+          "count": 8,
+          "sample": [
+            [
+              "#30",
+              "Bob Longterm\nbob.longterm@test.local",
+              "USER_LEVEL",
+              "All Categories",
+              "B5.2 E2E live compatibility verification hold",
+              "11/10/2026",
+              "RELEASED",
+              "Lifted by"
+            ],
+            [
+              "#29",
+              "Bob Longterm\nbob.longterm@test.local",
+              "USER_LEVEL",
+              "All Categories",
+              "Task 4 frontend integration test temporary freeze",
+              "11/10/2026",
+              "RELEASED",
+              "Lifted by"
+            ],
+            [
+              "#28",
+              "Bob Longterm\nbob.longterm@test.local",
+              "USER_LEVEL",
+              "All Categories",
+              "Task 4 frontend integration test temporary freeze",
+              "11/10/2026",
+              "RELEASED",
+              "Lifted by"
+            ]
+          ]
+        },
+        "holdModal": {
+          "isOpen": true,
+          "title": "Enact Judicial Legal Hold Freeze",
+          "rect": {
+            "top": 62.515625,
+            "left": 375.5,
+            "width": 600,
+            "height": 642.953125
+          }
+        },
+        "audits": {
+          "count": 42,
+          "sample": [
+            [
+              "#73",
+              "11/10/2026, 4:47:12 PM",
+              "HOLD_RELEASED",
+              "Marcus Vance ADMIN",
+              "Bob Longterm",
+              "Released USER_LEVEL hold ID: 30 on user 2",
+              "B5.2 verification complete - released."
+            ],
+            [
+              "#72",
+              "11/10/2026, 4:47:12 PM",
+              "HOLD_CREATED",
+              "Marcus Vance ADMIN",
+              "Bob Longterm",
+              "Created USER_LEVEL hold on user 2 (Hold ID: 30)",
+              "B5.2 E2E live compatibility verification hold"
+            ],
+            [
+              "#71",
+              "11/10/2026, 4:43:43 PM",
+              "HOLD_RELEASED",
+              "Marcus Vance ADMIN",
+              "Bob Longterm",
+              "Released USER_LEVEL hold ID: 29 on user 2",
+              "Frontend integration test concluded successfully."
+            ]
+          ]
+        },
+        "screenshots": {
+          "dashboard": "admin_dash_1366x768.png",
+          "users": "admin_users_1366x768.png",
+          "userFootprint": "admin_user_footprint_1366x768.png",
+          "rules": "admin_rules_1366x768.png",
+          "ruleModal": "admin_rule_modal_1366x768.png",
+          "holds": "admin_holds_1366x768.png",
+          "holdModal": "admin_hold_modal_1366x768.png",
+          "audits": "admin_audit_1366x768.png"
+        }
+      },
+      "1920x1080": {
+        "dashboard": {
+          "adminName": "Marcus Vance",
+          "adminEmail": "marcus.vance@aurora.local",
+          "kpis": {
+            "totalRequests": "2",
+            "approvedItems": "3",
+            "retainedItems": "3",
+            "purgedItems": "0",
+            "activeHolds": "2"
+          },
+          "requestsCount": 2,
+          "requestsSample": [
+            [
+              "#23",
+              "Alice Ephemeral\nalice.ephemeral@test.local",
+              "11/10/2026",
+              "PENDING",
+              "0 Appr\n•\n0 Ret\n•\n0 Purg",
+              "Inspect in Studio →"
+            ],
+            [
+              "#1",
+              "Evan Mixed\nevan.mixed@test.local",
+              "11/2/2026",
+              "PROCESSING",
+              "3 Appr\n•\n3 Ret\n•\n0 Purg",
+              "Active in Studio"
+            ]
+          ],
+          "hasHorizontalScroll": false,
+          "scrollWidth": 1905,
+          "innerWidth": 1920
+        },
+        "users": {
+          "count": 10,
+          "sample": [
+            [
+              "#1",
+              "Alice Ephemeral",
+              "alice.ephemeral@test.local",
+              "USER",
+              "ACTIVE",
+              "Data Subject (0 personal records)",
+              "Inspect Data Footprint →"
+            ],
+            [
+              "#2",
+              "Bob Longterm",
+              "bob.longterm@test.local",
+              "USER",
+              "ACTIVE",
+              "Data Subject (0 personal records)",
+              "Inspect Data Footprint →"
+            ],
+            [
+              "#3",
+              "Charlie Disputed",
+              "charlie.disputed@test.local",
+              "USER",
+              "ACTIVE",
+              "Data Subject (0 personal records)",
+              "Inspect Data Footprint →"
+            ]
+          ]
+        },
+        "userFootprint": {
+          "isOpen": true,
+          "rowCount": 3,
+          "sample": [
+            [
+              "#1",
+              "BROWSING_HISTORY",
+              "Visited Product Page #404 (Wireless Keyboard)",
+              "10/10/2026",
+              "10 Days\nGDPR Recital 39 (Data Minimization)",
+              "ACTIVE",
+              "None (Free)"
+            ],
+            [
+              "#2",
+              "SEARCH_HISTORY",
+              "Searched for \"mechanical keyboard quiet\"",
+              "10/10/2026",
+              "10 Days\nGDPR Recital 39 (Data Minimization)",
+              "ACTIVE",
+              "None (Free)"
+            ]
+          ]
+        },
+        "rules": {
+          "count": 9,
+          "sample": [
+            [
+              "ADDRESS",
+              "Physical Postal Address\nPhysical dispatch audit",
+              "SENSITIVE",
+              "365 Days",
+              "Fulfillment & Warranty Verification",
+              "Physical dispatch audit",
+              "Edit Policy"
+            ],
+            [
+              "BROWSING_HISTORY",
+              "Web Page Activity Logs\nWebsite performance analytics",
+              "STANDARD",
+              "10 Days",
+              "GDPR Recital 39 (Data Minimization)",
+              "Website performance analytics",
+              "Edit Policy"
+            ],
+            [
+              "DATE_OF_BIRTH",
+              "Date of Birth\nMinor protection compliance",
+              "SENSITIVE",
+              "365 Days",
+              "Statutory Age Verification",
+              "Minor protection compliance",
+              "Edit Policy"
+            ]
+          ]
+        },
+        "ruleModal": {
+          "isOpen": true,
+          "title": "Configure Statutory Retention — BROWSING_HISTORY",
+          "rect": {
+            "top": 309.6875,
+            "left": 652.5,
+            "width": 600,
+            "height": 460.609375
+          }
+        },
+        "holds": {
+          "count": 8,
+          "sample": [
+            [
+              "#30",
+              "Bob Longterm\nbob.longterm@test.local",
+              "USER_LEVEL",
+              "All Categories",
+              "B5.2 E2E live compatibility verification hold",
+              "11/10/2026",
+              "RELEASED",
+              "Lifted by"
+            ],
+            [
+              "#29",
+              "Bob Longterm\nbob.longterm@test.local",
+              "USER_LEVEL",
+              "All Categories",
+              "Task 4 frontend integration test temporary freeze",
+              "11/10/2026",
+              "RELEASED",
+              "Lifted by"
+            ],
+            [
+              "#28",
+              "Bob Longterm\nbob.longterm@test.local",
+              "USER_LEVEL",
+              "All Categories",
+              "Task 4 frontend integration test temporary freeze",
+              "11/10/2026",
+              "RELEASED",
+              "Lifted by"
+            ]
+          ]
+        },
+        "holdModal": {
+          "isOpen": true,
+          "title": "Enact Judicial Legal Hold Freeze",
+          "rect": {
+            "top": 218.515625,
+            "left": 652.5,
+            "width": 600,
+            "height": 642.953125
+          }
+        },
+        "audits": {
+          "count": 42,
+          "sample": [
+            [
+              "#73",
+              "11/10/2026, 4:47:12 PM",
+              "HOLD_RELEASED",
+              "Marcus Vance ADMIN",
+              "Bob Longterm",
+              "Released USER_LEVEL hold ID: 30 on user 2",
+              "B5.2 verification complete - released."
+            ],
+            [
+              "#72",
+              "11/10/2026, 4:47:12 PM",
+              "HOLD_CREATED",
+              "Marcus Vance ADMIN",
+              "Bob Longterm",
+              "Created USER_LEVEL hold on user 2 (Hold ID: 30)",
+              "B5.2 E2E live compatibility verification hold"
+            ],
+            [
+              "#71",
+              "11/10/2026, 4:43:43 PM",
+              "HOLD_RELEASED",
+              "Marcus Vance ADMIN",
+              "Bob Longterm",
+              "Released USER_LEVEL hold ID: 29 on user 2",
+              "Frontend integration test concluded successfully."
+            ]
+          ]
+        },
+        "screenshots": {
+          "dashboard": "admin_dash_1920x1080.png",
+          "users": "admin_users_1920x1080.png",
+          "userFootprint": "admin_user_footprint_1920x1080.png",
+          "rules": "admin_rules_1920x1080.png",
+          "ruleModal": "admin_rule_modal_1920x1080.png",
+          "holds": "admin_holds_1920x1080.png",
+          "holdModal": "admin_hold_modal_1920x1080.png",
+          "audits": "admin_audit_1920x1080.png"
+        }
+      }
+    }
+  },
+  "visualIssues": [],
+  "functionalIssues": [],
+  "consoleLogs": [],
+  "networkErrors": [],
+  "totalRequests": 92
+}

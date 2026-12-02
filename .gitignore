@@ -1,0 +1,96 @@
+# ====================================================================
+# AURORA LEDGER - .gitignore
+# Privacy Compliance & Data Governance Platform
+# ====================================================================
+
+# 1. Compiled Java & Build Artifacts
+*.class
+*.war
+*.ear
+target/
+bin/
+build/
+dist/
+out/
+
+# Allow essential bundled libraries
+# If tracking ojdbc11.jar:
+!backend/lib/ojdbc11.jar
+
+# 2. Operating System & Temporary Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# 3. IDE & Editor Specific Files
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+.nb-gradle/
+nbproject/
+
+# 4. Runtime Logs & Traces
+*.log
+logs/
+*.tlog
+*.pid
+.aurora_services.pid
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 5. Local Environment, Credentials & Secrets
+.env
+*.env
+.env.*
+!.env.example
+!backend/.env.example
+secrets/
+*.key
+*.pem
+*.pfx
+credentials.json
+auth.properties
+db-credentials.properties
+
+# 6. Database Dumps & Legacy Data Backups (GDPR & Data Protection)
+*.dmp
+*.DMP
+*.par
+*.expdp
+*.impdp
+legacy_data_backup/
+private_exports/
+*real_data*
+*personal_data*
+
+# 7. Package Manager & Node (if used)
+node_modules/
+.npm/
+
+# 8. Python Cache & Agent/Session Runtime Metadata
+__pycache__/
+*.pyc
+.agents/
+.gravitas/
+
+# 9. Backups, Archives & Local Firebase Admin Config/Keys
+*_backup_*
+*.zip
+*.tar.gz
+*.7z
+serviceAccountKey.json
+service-account*.json
+*firebase-adminsdk*.json
+frontend/admin-panel/firebase-config.js
+

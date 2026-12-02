@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURORA LEDGER — Privacy Compliance & Data Governance Platform</title>
+  <link rel="stylesheet" href="shared/styles.css">
+  <script src="shared/theme.js"></script>
+  <script src="shared/motion-effects.js"></script>
+</head>
+<body>
+
+  <!-- Persistent Demo Indicator Top Strip -->
+  <div class="demo-top-strip">
+    <div style="display: flex; align-items: center; gap: 0.65rem;">
+      <span class="demo-indicator">DEMO MODE — SYNTHETIC DATA</span>
+      <span class="demo-strip-desc" style="color: #94A3B8;">In-Memory Compliance Engine Simulator • Zero DB Mutation</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <span id="backendHealthBadge" class="backend-status-pill simulated">Simulated Active</span>
+      <button class="mode-toggle-btn" onclick="window.AuroraAPI.toggleMode()" title="Toggle between live Oracle database backend and in-memory mock simulator">Switch to Live Mode</button>
+    </div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-wrapper">
+        <a href="index.html" class="brand-logo-icon" title="Return to Portal Hub">AL</a>
+        <div>
+          <div class="brand-title rb-shiny-text">AURORA LEDGER</div>
+          <div class="brand-subtitle">Enterprise Privacy Compliance Platform</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="persona-badge" id="currentPersonaDisplay">
+          <!-- Populated by JS -->
+        </div>
+        <button class="theme-toggle-btn" onclick="window.AuroraTheme.toggleTheme()" aria-label="Toggle theme" title="Toggle Light / Dark Mode">
+          <span class="theme-icon"></span>
+          <span class="theme-label">Theme</span>
+        </button>
+        <button class="btn btn-warning-subtle btn-sm" onclick="openResetConfirmModal()" title="Restore baseline demonstration state">
+          <svg style="width: 13px; height: 13px; margin-right: 4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset Demo Data</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-wrapper hub-redesign-wrapper">
+
+    <!-- Asymmetric Split Stage: Left Hero + Right Live Compliance Telemetry -->
+    <section class="hub-stage-grid">
+      <!-- Ambient Atmospheric Aurora Layer (React Bits & MotionSites) -->
+      <div class="hub-aurora-glow" aria-hidden="true">
+        <div class="hub-aurora-orb-1"></div>
+        <div class="hub-aurora-orb-2"></div>
+      </div>
+
+      <!-- Left Hero Column -->
+      <div class="hub-hero-column">
+        <div class="hub-editorial-eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>GDPR Article 17 • Automated Right to Be Forgotten</span>
+        </div>
+        <h1 class="hub-editorial-title">
+          Enterprise Privacy Compliance & Statutory Ledger Engine
+        </h1>
+        <p class="hub-editorial-lead">
+          Automated item-level erasure evaluation modelled after Oracle AI Database 26ai. Real-time multi-gate statutory retention analysis, judicial hold freezes, and trigger-immutable audit ledgers.
+        </p>
+
+        <!-- Architectural Pillars Micro-Strip -->
+        <div class="hub-pillars-strip">
+          <div class="hub-pillar-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Oracle 26ai Schema</span>
+          </div>
+          <div class="hub-pillar-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Statutory Gate Matrix</span>
+          </div>
+          <div class="hub-pillar-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Trigger-Protected Audit</span>
+          </div>
+          <div class="hub-pillar-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Zero Data Loss Guarantee</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Live Statutory Telemetry Card -->
+      <div class="hub-telemetry-column">
+        <div class="telemetry-card arch-corner-bracket">
+          <div class="telemetry-header">
+            <div class="telemetry-title">
+              <span class="pulse-indicator"></span>
+              <span>Statutory Engine Telemetry</span>
+            </div>
+            <span class="telemetry-tag">Relational Matrix v26ai</span>
+          </div>
+          <div class="telemetry-stats-row">
+            <div class="telemetry-stat">
+              <span class="stat-num">9</span>
+              <span class="stat-label">Categories</span>
+            </div>
+            <div class="telemetry-stat">
+              <span class="stat-num">3-Tier</span>
+              <span class="stat-label">Legal Holds</span>
+            </div>
+            <div class="telemetry-stat">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Immutability</span>
+            </div>
+          </div>
+          <div class="telemetry-categories-preview">
+            <div class="preview-cat-row">
+              <span class="cat-badge">BROWSING_HISTORY</span>
+              <span class="cat-rule">10 Days • Data Minimization</span>
+              <span class="cat-status text-emerald">Auto-Purge</span>
+            </div>
+            <div class="preview-cat-row">
+              <span class="cat-badge">SEARCH_HISTORY</span>
+              <span class="cat-rule">10 Days • Recital 39</span>
+              <span class="cat-status text-emerald">Auto-Purge</span>
+            </div>
+            <div class="preview-cat-row">
+              <span class="cat-badge">COMMERCIAL_INVOICE</span>
+              <span class="cat-rule">2,555 Days • Tax Retention</span>
+              <span class="cat-status text-amber">Statutory Retain</span>
+            </div>
+            <div class="preview-cat-row">
+              <span class="cat-badge">USER_LEGAL_HOLD</span>
+              <span class="cat-rule">Subpoena #SEC-2026-991</span>
+              <span class="cat-status text-crimson">Freeze Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Distinctive Dual Portal Launchbays -->
+    <section class="hub-launchbays-grid">
+      <!-- User Privacy Workspace Launchbay -->
+      <div class="launchbay-panel launchbay-consumer arch-corner-bracket">
+        <div class="launchbay-top">
+          <div class="launchbay-badge-row">
+            <span class="launchbay-role-pill consumer-pill">DATA SUBJECT SUITE</span>
+            <span class="launchbay-article">GDPR Art. 15 & 17</span>
+          </div>
+          <div class="launchbay-icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <h2 class="launchbay-heading">End-User Privacy Portal</h2>
+          <p class="launchbay-summary">
+            Transparent data footprint explorer. Inspect personal records across 9 statutory categories, file Article 17 erasure petitions, and observe automated compliance evaluation decisions.
+          </p>
+        </div>
+        <div class="launchbay-capabilities">
+          <div class="cap-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Personal data footprint breakdown across 9 statutory categories</span>
+          </div>
+          <div class="cap-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Statutory retention countdowns & anchor timestamps</span>
+          </div>
+          <div class="cap-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Article 17 erasure request submission wizard & status tracking</span>
+          </div>
+        </div>
+        <div class="launchbay-action-zone">
+          <a href="user-portal/index.html" class="btn btn-primary btn-launch">
+            <span>Launch User Privacy Workspace</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Compliance Command Centre Launchbay -->
+      <div class="launchbay-panel launchbay-compliance arch-corner-bracket">
+        <div class="launchbay-top">
+          <div class="launchbay-badge-row">
+            <span class="launchbay-role-pill admin-pill">DPO & AUDITOR CONSOLE</span>
+            <span class="launchbay-article">Oracle 26ai Evaluation</span>
+          </div>
+          <div class="launchbay-icon-wrapper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </div>
+          <h2 class="launchbay-heading">Compliance Command Centre</h2>
+          <p class="launchbay-summary">
+            Executive privacy governance console. Calibrate retention duration rules, enact 3-tier legal hold freezes, run dry-run soft-purge simulations, and inspect immutable audit logs.
+          </p>
+        </div>
+        <div class="launchbay-capabilities">
+          <div class="cap-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Executive compliance KPI dashboard & deletion request queue</span>
+          </div>
+          <div class="cap-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Dry-run simulation studio with zero-data-loss verification</span>
+          </div>
+          <div class="cap-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Trigger-protected cryptographic audit trail verification</span>
+          </div>
+        </div>
+        <div class="launchbay-action-zone">
+          <a href="admin-panel/index.html" class="btn btn-secondary btn-launch">
+            <span>Launch Compliance Command Centre</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Naturally Integrated Interactive Persona Switcher Dock -->
+    <section class="hub-persona-dock">
+      <div class="persona-dock-header">
+        <div>
+          <div class="dock-badge">Interactive Test Scenarios</div>
+          <h3 class="dock-title">Data Subject & Compliance Auditor Personas</h3>
+          <p class="dock-desc">
+            Select any pre-seeded persona to simulate distinct statutory compliance states, active legal holds, expired retention, and audit roles.
+          </p>
+        </div>
+        <span class="demo-indicator">10 Seeded Personas</span>
+      </div>
+
+      <div class="disclaimer-card" style="margin-bottom: 1.25rem;">
+        <span class="disclaimer-icon">ℹ️</span>
+        <div>
+          <strong>Demonstration Persona Switcher Notice:</strong> Selecting a persona updates simulated client-side test session state. Use this to simulate data subjects with active legal holds, commercial records, or expired statutory retention windows.
+        </div>
+      </div>
+
+      <div class="persona-grid" id="personasGrid">
+        <!-- Injected via JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Shared Scripts -->
+  <script src="shared/mock-data.js"></script>
+  <script src="shared/api.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      await window.AuroraAPI.initModeUI();
+      renderPersonas();
+      await updateCurrentPersonaBar();
+    });
+
+    async function updateCurrentPersonaBar() {
+      const storedId = localStorage.getItem("aurora_current_user_id");
+      const container = document.getElementById("currentPersonaDisplay");
+      try {
+        const user = await window.AuroraAPI.getCurrentUser();
+        if (!user) return;
+
+        container.innerHTML = `
+          <span style="color: var(--text-muted); font-size: 0.775rem;">Active Persona:</span>
+          <strong style="color: var(--text-primary); margin-left: 0.25rem; font-size: 0.85rem;">${user.name}</strong>
+          <span class="role-pill ${user.role.toLowerCase()}" style="margin-left: 0.35rem;">${user.role}</span>
+          ${storedId ? `<button onclick="handleLogout()" class="btn btn-secondary btn-sm" style="margin-left: 0.5rem; padding: 0.2rem 0.6rem; font-size: 0.725rem;" title="Clear active demo session">Sign Out</button>` : ''}
+        `;
+      } catch (err) {
+        container.innerHTML = `<span style="color: var(--status-hold-text); font-size: 0.8rem;">Session expired</span>`;
+      }
+    }
+
+    async function handleLogout() {
+      await window.AuroraAPI.logout();
+      renderPersonas();
+      await updateCurrentPersonaBar();
+    }
+
+    function renderPersonas() {
+      const grid = document.getElementById("personasGrid");
+      const users = window.AuroraComplianceEngine.state.users;
+      const storedId = parseInt(localStorage.getItem("aurora_current_user_id") || "1", 10);
+
+      grid.innerHTML = users.map(u => `
+        <div class="persona-btn ${storedId === u.id ? 'active' : ''}" onclick="selectPersona(${u.id})">
+          <div class="persona-name">
+            <span>${u.name}</span>
+            <span class="role-pill ${u.role.toLowerCase()}">${u.role}</span>
+          </div>
+          <div class="persona-email">${u.email}</div>
+          <div class="persona-desc">${u.description}</div>
+        </div>
+      `).join("");
+    }
+
+    async function selectPersona(userId) {
+      try {
+        await window.AuroraAPI.setCurrentUser(userId);
+        renderPersonas();
+        await updateCurrentPersonaBar();
+      } catch (err) {
+        alert("Persona Selection: " + (err.data && err.data.message ? err.data.message : err.message));
+        renderPersonas();
+        await updateCurrentPersonaBar();
+      }
+    }
+
+    function openResetConfirmModal() {
+      const m = document.getElementById("resetConfirmModal");
+      if (m) {
+        m.style.display = "flex";
+      } else {
+        if (confirm("Reset application state to initial database seed dataset? This will restore original synthetic user data, requests, and rules.")) {
+          executeConfirmedReset();
+        }
+      }
+    }
+
+    function closeResetConfirmModal() {
+      const m = document.getElementById("resetConfirmModal");
+      if (m) m.style.display = "none";
+    }
+
+    function executeConfirmedReset() {
+      closeResetConfirmModal();
+      window.AuroraAPI.resetSeedData();
+      renderPersonas();
+      updateCurrentPersonaBar();
+      alert("State successfully reset to seed baseline.");
+    }
+
+    function handleResetSeed() {
+      openResetConfirmModal();
+    }
+  </script>
+
+  <!-- Reset Demo Data Confirmation Modal -->
+  <div class="modal-overlay" id="resetConfirmModal" style="display: none;">
+    <div class="modal-box" style="max-width: 520px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 0.65rem;">
+          <svg style="width: 22px; height: 22px; color: #D97706; flex-shrink: 0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <h3 class="modal-title" style="margin: 0;">Reset Demonstration Baseline</h3>
+        </div>
+        <button class="modal-close" onclick="closeResetConfirmModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.55; margin-bottom: 1rem;">
+          You are requesting to restore the demonstration baseline.
+        </p>
+        <div class="alert alert-warning" style="margin-bottom: 1.15rem; font-size: 0.825rem; line-height: 1.55;">
+          <strong>Scope of Reset Operation:</strong><br>
+          &bull; <strong>Mock Mode:</strong> Restores in-memory personas, simulated deletion petitions, and temporary judicial hold freezes to factory seed.<br>
+          &bull; <strong>Live Mode:</strong> Re-initializes client session tokens. Live Oracle 26ai database records, statutory tables, and audit ledgers remain completely intact and unmodified.
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">
+          This operation does not delete or alter any permanent database schema.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeResetConfirmModal()">Cancel</button>
+        <button type="button" class="btn btn-warning" onclick="executeConfirmedReset()">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

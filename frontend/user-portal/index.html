@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Privacy Portal — AURORA LEDGER</title>
+  <link rel="stylesheet" href="../shared/styles.css">
+  <link rel="stylesheet" href="user-portal.css">
+  <script src="../shared/theme.js"></script>
+  <script src="../shared/motion-effects.js"></script>
+</head>
+<body>
+
+  <!-- Persistent Demo Indicator Top Strip -->
+  <div class="demo-top-strip">
+    <div style="display: flex; align-items: center; gap: 0.65rem;">
+      <span class="demo-indicator">DEMO MODE — SYNTHETIC DATA</span>
+      <span class="demo-strip-desc" style="color: #94A3B8;">In-Memory Compliance Engine Simulator • Zero DB Mutation</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <span id="backendHealthBadge" class="backend-status-pill simulated">Simulated Active</span>
+      <button class="mode-toggle-btn" onclick="window.AuroraAPI.toggleMode()" title="Toggle between live Oracle database backend and in-memory mock simulator">Switch to Live Mode</button>
+    </div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-wrapper">
+        <a href="../index.html" class="brand-logo-icon" title="Return to Portal Hub">AL</a>
+        <div>
+          <div class="brand-title rb-shiny-text">AURORA LEDGER</div>
+          <div class="brand-subtitle">Consumer Privacy Workspace</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="persona-badge" id="activePersonaBadge">
+          <!-- Populated by JS -->
+        </div>
+        <button class="theme-toggle-btn" onclick="window.AuroraTheme.toggleTheme()" aria-label="Toggle theme" title="Toggle Light / Dark Mode">
+          <span class="theme-icon"></span>
+          <span class="theme-label">Theme</span>
+        </button>
+        <a href="../index.html" class="btn btn-secondary btn-sm" title="Select a different persona on the Portal Hub">
+          <span>Switch Persona (Hub)</span>
+          <span>↗</span>
+        </a>
+        <button class="btn btn-secondary btn-sm" onclick="handleLogout()" title="Exit session and return to Portal Hub">Sign Out</button>
+        <button class="btn btn-warning-subtle btn-sm" onclick="openResetConfirmModal()" title="Restore baseline demonstration state">
+          <svg style="width: 13px; height: 13px; margin-right: 4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset Demo Data</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Three-Zone Desktop Workspace -->
+  <main class="main-wrapper">
+
+    <!-- Active Legal Hold Advisory Notice (Injected if active hold exists) -->
+    <div id="activeHoldNoticeContainer"></div>
+
+    <!-- Structured Three-Zone Workspace Layout -->
+    <div class="user-workspace-layout">
+
+      <!-- ZONE 1: Left Navigation & Identity Sidebar -->
+      <aside class="user-sidebar">
+        <div class="user-identity-card user-banner arch-corner-bracket">
+          <div class="user-avatar-circle" id="userAvatar">U</div>
+          <div class="user-meta-name" id="userName">Loading...</div>
+          <div class="user-meta-sub" id="userEmail">Loading...</div>
+          <div id="userStatusBadge" style="margin-bottom: 0.75rem;"></div>
+          <div class="user-meta-footnote">
+            <svg style="width: 14px; height: 14px; color: var(--brand-primary); flex-shrink: 0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Verified Data Subject Identity • GDPR Article 15 (Right of Access)</span>
+          </div>
+        </div>
+
+        <!-- High-Visibility Primary Action -->
+        <div class="user-sidebar-actions">
+          <button class="btn btn-primary btn-sidebar-cta" id="submitErasureBtn" onclick="openRequestModal()">
+            <svg style="width: 16px; height: 16px; margin-right: 4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+            <span>Submit Erasure Request</span>
+          </button>
+        </div>
+
+        <!-- Quick-Access Section Directory -->
+        <nav class="user-nav-directory" aria-label="Workspace Navigation">
+          <a href="#dataFootprintSection" class="user-nav-item active">
+            <span>Personal Data Catalog</span>
+            <span id="userDataCount" class="badge badge-pending">0 records</span>
+          </a>
+          <a href="#requestHistorySection" class="user-nav-item">
+            <span>Erasure Petitions</span>
+            <span id="requestsCountBadge" class="badge badge-pending">0</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- ZONE 2: Central Operational Workspace -->
+      <section class="user-main-workspace">
+        
+        <!-- Section 1: Personal Data Footprint -->
+        <div class="workspace-panel content-card arch-corner-bracket" id="dataFootprintSection">
+          <div class="card-header">
+            <div class="card-title">
+              <svg style="width: 20px; height: 20px; color: var(--brand-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span>Personal Data Footprint</span>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">
+              Statutory transparency catalog pursuant to GDPR Article 15 (Right of Access)
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Data ID</th>
+                  <th>Category</th>
+                  <th>Stored Value / Footprint</th>
+                  <th>Anchor Timestamp</th>
+                  <th>Statutory Retention Window</th>
+                  <th>Compliance State</th>
+                </tr>
+              </thead>
+              <tbody id="userDataTableBody">
+                <!-- Populated via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Section 2: Right to Erasure Requests History -->
+        <div class="workspace-panel content-card arch-corner-bracket" id="requestHistorySection">
+          <div class="card-header">
+            <div class="card-title">
+              <svg style="width: 20px; height: 20px; color: var(--brand-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>Right to Erasure Requests (GDPR Article 17)</span>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">
+              Automated multi-gate statutory compliance evaluation history
+            </div>
+          </div>
+
+          <div id="userRequestsContainer">
+            <!-- Injected via JavaScript -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ZONE 3: Right Contextual Intelligence Panel -->
+      <aside class="user-context-panel">
+        <!-- Statutory Rights Guide Card -->
+        <div class="context-card">
+          <div class="context-card-title">
+            <svg style="width: 15px; height: 15px; color: var(--brand-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>Statutory Rights Guide</span>
+          </div>
+          <div class="context-card-body">
+            <p style="margin-bottom: 0.65rem;">
+              Under <strong>GDPR Article 17</strong>, you may petition to erase personal data. Evaluation is automatically processed through three legal gates:
+            </p>
+            <div class="gate-flow-list">
+              <div class="gate-flow-item">
+                <span class="gate-step-num">1</span>
+                <div><strong>Judicial Holds:</strong> Active litigation or subpoena freezes unconditionally retain records.</div>
+              </div>
+              <div class="gate-flow-item">
+                <span class="gate-step-num">2</span>
+                <div><strong>Retention Policies:</strong> Mandatory statutory windows (e.g. 7-year invoice retention) are legally preserved.</div>
+              </div>
+              <div class="gate-flow-item">
+                <span class="gate-step-num">3</span>
+                <div><strong>Cryptographic Purge:</strong> Unencumbered expired data is soft-purged to <code>[PURGED_RTBF_VERIFIED]</code>.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Operations Card -->
+        <div class="context-card">
+          <div class="context-card-title">
+            <svg style="width: 15px; height: 15px; color: var(--brand-secondary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Contextual Actions</span>
+          </div>
+          <div class="context-card-body" style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <button class="btn btn-secondary btn-sm" onclick="window.print()" style="width: 100%; justify-content: flex-start;">
+              <svg style="width: 13px; height: 13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>Print Footprint Summary</span>
+            </button>
+            <a href="../index.html" class="btn btn-secondary btn-sm" style="width: 100%; justify-content: flex-start;">
+              <svg style="width: 13px; height: 13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              <span>Switch Persona on Hub</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- Submit Request Modal -->
+  <div class="modal-overlay" id="requestModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Submit Right to Be Forgotten Request</h3>
+        <button class="modal-close" onclick="closeRequestModal()">&times;</button>
+      </div>
+      <form onsubmit="handleRequestSubmission(event)">
+        <div class="modal-body">
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem; line-height: 1.55;">
+            Under <strong>GDPR Article 17</strong>, you are entitled to request the permanent erasure of your personal data. The automated compliance engine will evaluate each stored record individually against statutory retention policies and active judicial hold orders.
+          </p>
+          <div class="form-group">
+            <label class="form-label" for="requestReasonInput">Statement of Legal Justification / Reason</label>
+            <textarea id="requestReasonInput" class="form-control" placeholder="e.g. Consent withdrawn pursuant to GDPR Article 17(1)(b)..."></textarea>
+          </div>
+          <div class="alert alert-info" style="display: flex; align-items: flex-start; gap: 0.65rem;">
+            <svg style="width: 18px; height: 18px; color: var(--brand-primary); flex-shrink: 0; margin-top: 2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <div>
+              <strong>Compliance Evaluation Guarantee:</strong> Every item is processed through statutory gate verification. Commercial invoices and records subject to active judicial freezes are legally preserved by policy with complete audit logging.
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeRequestModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Submission</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reset Demo Data Confirmation Modal -->
+  <div class="modal-overlay" id="resetConfirmModal" style="display: none;">
+    <div class="modal-box" style="max-width: 520px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 0.65rem;">
+          <svg style="width: 22px; height: 22px; color: #D97706; flex-shrink: 0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <h3 class="modal-title" style="margin: 0;">Reset Demonstration Baseline</h3>
+        </div>
+        <button class="modal-close" onclick="closeResetConfirmModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.55; margin-bottom: 1rem;">
+          You are requesting to restore the demonstration baseline.
+        </p>
+        <div class="alert alert-warning" style="margin-bottom: 1.15rem; font-size: 0.825rem; line-height: 1.55;">
+          <strong>Scope of Reset Operation:</strong><br>
+          &bull; <strong>Mock Mode:</strong> Restores in-memory personas, simulated deletion petitions, and temporary judicial hold freezes to factory seed.<br>
+          &bull; <strong>Live Mode:</strong> Re-initializes client session tokens. Live Oracle 26ai database records, statutory tables, and audit ledgers remain completely intact and unmodified.
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">
+          This operation does not delete or alter any permanent database schema.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeResetConfirmModal()">Cancel</button>
+        <button type="button" class="btn btn-warning" onclick="executeConfirmedReset()">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal Hold Details Modal -->
+  <div class="modal-overlay" id="legalHoldDetailsModal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="legalHoldDetailsTitle">
+    <div class="modal-box" style="max-width: 520px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 0.65rem;">
+          <svg style="width: 20px; height: 20px; color: var(--brand-warning); flex-shrink: 0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          <h3 class="modal-title" id="legalHoldDetailsTitle" style="margin: 0; font-size: 1.05rem; font-weight: 600;">Legal Hold Details</h3>
+        </div>
+        <button class="modal-close" onclick="closeLegalHoldDetailsModal()" aria-label="Close legal hold details">&times;</button>
+      </div>
+      <div class="modal-body" id="legalHoldDetailsBody">
+        <!-- Dynamically injected by openLegalHoldDetails() -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeLegalHoldDetailsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer"></div>
+
+  <!-- Shared Scripts -->
+  <script src="../shared/mock-data.js"></script>
+  <script src="../shared/api.js"></script>
+  <script src="user-portal.js"></script>
+</body>
+</html>

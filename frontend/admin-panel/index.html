@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compliance Admin Panel — AURORA LEDGER</title>
+  <link rel="stylesheet" href="../shared/styles.css">
+  <link rel="stylesheet" href="admin-panel.css">
+  <script src="../shared/theme.js"></script>
+  <script src="../shared/motion-effects.js"></script>
+</head>
+<body>
+
+  <!-- Persistent Demo Indicator Top Strip -->
+  <div class="demo-top-strip">
+    <div style="display: flex; align-items: center; gap: 0.65rem;">
+      <span class="demo-indicator">DEMO MODE — SYNTHETIC DATA</span>
+      <span class="demo-strip-desc" style="color: #94A3B8;">In-Memory Compliance Engine Simulator • Zero DB Mutation</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <span id="backendHealthBadge" class="backend-status-pill simulated">Simulated Active</span>
+      <button class="mode-toggle-btn" onclick="window.AuroraAPI.toggleMode()" title="Toggle between live Oracle database backend and in-memory mock simulator">Switch to Live Mode</button>
+    </div>
+  </div>
+
+  <!-- Full Command Centre Layout -->
+  <div class="admin-command-shell">
+
+    <!-- Zone 1: Left Command Sidebar -->
+    <aside class="admin-sidebar">
+      <div>
+        <div class="admin-sidebar-brand">
+          <a href="../index.html" class="brand-logo-icon" title="Return to Portal Hub">AL</a>
+          <div>
+            <div class="brand-title rb-shiny-text">AURORA LEDGER</div>
+            <div class="brand-subtitle">Compliance Command Centre</div>
+          </div>
+        </div>
+
+        <!-- Auditor Identity Card -->
+        <div class="admin-auditor-profile">
+          <div class="auditor-label">
+            <svg style="width: 12px; height: 12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Compliance Officer</span>
+          </div>
+          <div class="auditor-name" id="adminNameDisplay">AYUSH THAKUR</div>
+          <div class="auditor-email" id="adminEmailDisplay">ayush.thakur@aurora.local</div>
+          <div id="adminAuthProviderBadge" class="admin-auth-provider-pill" style="display: none;">
+            Firebase Verified Admin
+          </div>
+          <select id="adminSelect" class="form-control" style="font-size: 0.775rem; padding: 0.35rem 0.5rem;" title="Select active compliance officer persona">
+            <!-- Populated by JS -->
+          </select>
+        </div>
+
+        <!-- Vertical Navigation Menu -->
+        <nav class="admin-sidebar-nav" aria-label="Command Sections">
+          <button class="tab-btn active" data-target="tabRequests">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></svg>
+            <span>Requests & Studio</span>
+          </button>
+          <button class="tab-btn" data-target="tabUsers">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Users & Personal Data</span>
+          </button>
+          <button class="tab-btn" data-target="tabRules">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Retention Policies</span>
+          </button>
+          <button class="tab-btn" data-target="tabHolds">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Legal Hold Registry</span>
+          </button>
+          <button class="tab-btn" data-target="tabAudit">
+            <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <span>Immutable Audit Trail</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Utilities Footer -->
+      <div class="admin-sidebar-footer">
+        <a href="../user-portal/index.html" class="btn btn-secondary btn-sm" id="userPortalNavBtn" onclick="handleNavToUserPortal(event)" style="width: 100%; justify-content: space-between;">
+          <span id="userPortalNavBtnLabel">User Portal</span>
+          <span>&rarr;</span>
+        </a>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+          <button class="theme-toggle-btn" onclick="window.AuroraTheme.toggleTheme()" aria-label="Toggle theme" title="Toggle Light / Dark Mode" style="width: 100%; justify-content: center;">
+            <span class="theme-icon"></span>
+            <span class="theme-label">Theme</span>
+          </button>
+          <button class="btn btn-secondary btn-sm" onclick="handleLogout()" title="Exit console and return to Portal Hub" style="width: 100%;">Sign Out</button>
+        </div>
+        <button class="btn btn-warning-subtle btn-sm" onclick="openResetConfirmModal()" title="Restore baseline demonstration state" style="width: 100%;">
+          <svg style="width: 13px; height: 13px; margin-right: 4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Reset Demo Data</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Zone 2: Main Workspace Content Area -->
+    <main class="admin-main-area">
+
+      <!-- Top Utility Bar -->
+      <header class="admin-top-bar">
+        <div class="admin-breadcrumb">
+          <svg style="width: 16px; height: 16px; color: var(--brand-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span>Statutory Governance Console</span>
+          <span class="admin-breadcrumb-sub">• Oracle 26ai Evaluation Matrix</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.75rem;">
+          <a href="../index.html" class="btn btn-secondary btn-sm" style="font-weight: 600;">
+            <span>Portal Hub</span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Workspace Content Body -->
+      <div class="admin-workspace-content">
+
+        <!-- Executive KPI Micro-Bar -->
+        <div class="admin-kpi-bar stats-grid">
+          <div class="stat-card glass-card-lavender arch-corner-bracket">
+            <div class="stat-label">
+              <span>Total Requests</span>
+              <svg style="width: 15px; height: 15px; color: var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="stat-value" id="kpiTotalRequests">0</div>
+            <div class="stat-subtext">Consumer petitions</div>
+          </div>
+          <div class="stat-card glass-card-sage arch-corner-bracket">
+            <div class="stat-label">
+              <span>Approved For Purge</span>
+              <svg style="width: 15px; height: 15px; color: var(--status-approved-text);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="stat-value" id="kpiApprovedItems">0</div>
+            <div class="stat-subtext">Expired retention</div>
+          </div>
+          <div class="stat-card glass-card-periwinkle arch-corner-bracket">
+            <div class="stat-label">
+              <span>Legally Retained</span>
+              <svg style="width: 15px; height: 15px; color: var(--status-retained-text);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div class="stat-value" id="kpiRetainedItems">0</div>
+            <div class="stat-subtext">Preserved pursuant to law</div>
+          </div>
+          <div class="stat-card glass-card-neutral arch-corner-bracket">
+            <div class="stat-label">
+              <span>Soft-Purged Items</span>
+              <svg style="width: 15px; height: 15px; color: var(--text-muted);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+            </div>
+            <div class="stat-value" id="kpiPurgedItems">0</div>
+            <div class="stat-subtext">[PURGED_RTBF_VERIFIED]</div>
+          </div>
+          <div class="stat-card glass-card-rose arch-corner-bracket">
+            <div class="stat-label">
+              <span>Active Legal Holds</span>
+              <svg style="width: 15px; height: 15px; color: var(--status-hold-text);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="stat-value" id="kpiActiveHolds">0</div>
+            <div class="stat-subtext">Judicial freezes</div>
+          </div>
+        </div>
+
+        <!-- TAB 1: Deletion Requests & Studio -->
+        <div class="tab-pane" id="tabRequests" style="display: block;">
+          <!-- All Requests List -->
+          <div class="content-card">
+            <div class="card-header">
+              <div class="card-title">
+                <svg style="width: 20px; height: 20px; color: var(--brand-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span>Consumer Deletion Requests</span>
+              </div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">
+                Relational Oracle View: <code>VW_DELETION_REQUEST_SUMMARY</code>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Request ID</th>
+                    <th>Consumer</th>
+                    <th>Submission Date</th>
+                    <th>Workflow Status</th>
+                    <th>Evaluation Summary</th>
+                    <th>Studio Action</th>
+                  </tr>
+                </thead>
+                <tbody id="requestsTableBody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Compliance Studio Workspace -->
+          <div class="studio-panel" id="studioPanel">
+            <div id="studioDetailsContainer">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: Retention Policies Manager -->
+        <div class="tab-pane" id="tabRules" style="display: none;">
+          <div class="content-card">
+            <div class="card-header">
+              <div class="card-title">
+                <svg style="width: 20px; height: 20px; color: var(--brand-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                <span>Category Retention Policy Catalog</span>
+              </div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">
+                Relational Oracle View: <code>VW_ACTIVE_RETENTION_POLICIES</code>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Code</th>
+                    <th>Category Name</th>
+                    <th>Sensitivity Tier</th>
+                    <th>Statutory Retention</th>
+                    <th>Legal Authority / Basis</th>
+                    <th>Operational Policy Purpose</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="rulesTableBody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Legal Hold Registry -->
+        <div class="tab-pane" id="tabHolds" style="display: none;">
+          <div class="content-card">
+            <div class="card-header">
+              <div class="card-title">
+                <svg style="width: 20px; height: 20px; color: var(--brand-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Judicial & Regulatory Legal Holds</span>
+              </div>
+              <div>
+                <button class="btn btn-primary btn-sm" onclick="openCreateHoldModal()">
+                  <span>+</span> Enact Legal Hold
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Hold ID</th>
+                    <th>Subject User</th>
+                    <th>Scope Tier</th>
+                    <th>Target Element</th>
+                    <th>Subpoena / Freeze Reason</th>
+                    <th>Effective Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="holdsTableBody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: Immutable Compliance Audit Trail -->
+        <div class="tab-pane" id="tabAudit" style="display: none;">
+          <div class="content-card">
+            <div class="card-header">
+              <div class="card-title">
+                <svg style="width: 20px; height: 20px; color: var(--brand-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                <span>Append-Only Compliance Journal</span>
+              </div>
+              <div class="filter-bar" style="display: flex; align-items: center; gap: 0.5rem;">
+                <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700;">Filter by Action:</span>
+                <select id="auditFilterSelect" class="form-control" style="width: auto; padding: 0.35rem 0.85rem; font-size: 0.8rem;" onchange="loadAuditTrail()">
+                  <option value="ALL">All Actions (Full Trail)</option>
+                  <option value="REQUEST_RECEIVED">REQUEST_RECEIVED</option>
+                  <option value="ITEMS_EVALUATED">ITEMS_EVALUATED</option>
+                  <option value="DRY_RUN_PROCESSED">DRY_RUN_PROCESSED</option>
+                  <option value="REQUEST_COMPLETED">REQUEST_COMPLETED</option>
+                  <option value="HOLD_ENACTED">HOLD_ENACTED</option>
+                  <option value="HOLD_RELEASED">HOLD_RELEASED</option>
+                  <option value="RULE_UPDATED">RULE_UPDATED</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Log ID</th>
+                    <th>Timestamp</th>
+                    <th>Action Type</th>
+                    <th>Responsible Actor</th>
+                    <th>Affected Persona</th>
+                    <th>Details & Metric Payload</th>
+                    <th>Compliance Justification</th>
+                  </tr>
+                </thead>
+                <tbody id="auditTableBody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: Users & Personal Data Directory -->
+        <div class="tab-pane" id="tabUsers" style="display: none;">
+          <div class="content-card">
+            <div class="card-header">
+              <div class="card-title">
+                <svg style="width: 20px; height: 20px; color: var(--brand-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Registered Data Subjects & Personas</span>
+              </div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">
+                Relational Oracle View: <code>VW_COMPLIANCE_DATA_SUBJECTS</code>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>User ID</th>
+                    <th>Persona Name</th>
+                    <th>Email Address</th>
+                    <th>Role</th>
+                    <th>Account Status</th>
+                    <th>Compliance Scenario</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersDirectoryTableBody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Inspected User Personal Data Footprint Panel -->
+          <div class="content-card" id="userDataInspectionPanel" style="display: none; margin-top: 1.5rem;">
+            <div class="card-header">
+              <div class="card-title">
+                <svg style="width: 20px; height: 20px; color: var(--brand-primary);" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                <span>Personal Data Footprint:</span>
+                <strong id="inspectedUserName" style="color: var(--brand-primary); margin-left: 0.25rem;">User</strong>
+                <span id="inspectedUserDataCount" class="badge badge-pending">0 records</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <button class="btn btn-primary btn-sm" id="openInUserPortalBtn" onclick="openInspectedUserPortal()" title="Open User Privacy Portal in read-only inspection mode for this user">
+                  <span>Open in User Portal</span>
+                  <span>&rarr;</span>
+                </button>
+                <button class="btn btn-secondary btn-sm" onclick="closeUserDataInspection()">Close Inspection &times;</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Data ID</th>
+                    <th>Category</th>
+                    <th>Personal Data Record</th>
+                    <th>Anchor Timestamp</th>
+                    <th>Statutory Retention</th>
+                    <th>Compliance State</th>
+                    <th>Legal Hold Status</th>
+                  </tr>
+                </thead>
+                <tbody id="inspectedUserDataTableBody">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Edit Retention Rule Modal -->
+  <div class="modal-overlay" id="editRuleModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="ruleModalTitle">Configure Statutory Retention</h3>
+        <button class="modal-close" onclick="closeEditRuleModal()">&times;</button>
+      </div>
+      <form onsubmit="handleSaveRetentionRule(event)">
+        <input type="hidden" id="editRuleCategoryCode">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label">Statutory Retention Window (in Days)</label>
+            <input type="number" id="editRuleDaysInput" class="form-control" min="1" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Mandatory Legal Justification for Policy Adjustment</label>
+            <textarea id="editRuleReasonInput" class="form-control" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeEditRuleModal()">Cancel</button>
+          <button type="submit" class="btn btn-accent">Save & Log to Audit Ledger</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Enact Legal Hold Modal -->
+  <div class="modal-overlay" id="createHoldModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Enact Judicial Legal Hold Freeze</h3>
+        <button class="modal-close" onclick="closeCreateHoldModal()">&times;</button>
+      </div>
+      <form onsubmit="handleCreateHold(event)">
+        <div class="modal-body">
+          <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1.25rem; line-height: 1.55;">
+            Enacting a legal hold immediately overrides Article 17 erasure requests and freezes personal data records from physical or logical deletion pursuant to civil or regulatory discovery orders.
+          </p>
+          <div class="form-group">
+            <label class="form-label">Target Data Subject</label>
+            <select id="holdUserSelect" class="form-control" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hold Scope Tier</label>
+            <select id="holdScopeSelect" class="form-control" required>
+              <option value="USER_LEVEL">USER_LEVEL (Blanket freeze on all records)</option>
+              <option value="CATEGORY_LEVEL">CATEGORY_LEVEL (Freeze specific data category)</option>
+            </select>
+          </div>
+          <div class="form-group" id="holdCategoryGroup">
+            <label class="form-label">Target Category (if Category-Level)</label>
+            <select id="holdCategorySelect" class="form-control">
+              <option value="">-- None (User-Level) --</option>
+              <option value="PURCHASE_HISTORY">PURCHASE_HISTORY</option>
+              <option value="BROWSING_HISTORY">BROWSING_HISTORY</option>
+              <option value="SEARCH_HISTORY">SEARCH_HISTORY</option>
+              <option value="PHONE">PHONE</option>
+              <option value="ADDRESS">ADDRESS</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Legal Reason / Subpoena Case Docket</label>
+            <textarea id="holdReasonInput" class="form-control" placeholder="e.g. Civil Court Subpoena #LIT-2026-X..." required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeCreateHoldModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Enact Hold Freeze</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Release Legal Hold Modal -->
+  <div class="modal-overlay" id="releaseHoldModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title">Lift Judicial Legal Hold</h3>
+        <button class="modal-close" onclick="closeReleaseHoldModal()">&times;</button>
+      </div>
+      <form onsubmit="handleReleaseHold(event)">
+        <div class="modal-body">
+          <p style="color: var(--text-secondary); font-size: 0.875rem; margin-bottom: 1.25rem; line-height: 1.55;">
+            Lifting a legal hold re-enables statutory compliance evaluation for the affected data records. A mandatory legal justification must be recorded in the immutable audit ledger.
+          </p>
+          <div class="form-group">
+            <label class="form-label">Formal Justification for Lifting Hold</label>
+            <textarea id="releaseHoldReasonInput" class="form-control" required></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeReleaseHoldModal()">Cancel</button>
+          <button type="submit" class="btn btn-danger">Confirm Release & Audit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reset Demo Data Confirmation Modal -->
+  <div class="modal-overlay" id="resetConfirmModal" style="display: none;">
+    <div class="modal-box" style="max-width: 520px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 0.65rem;">
+          <svg style="width: 22px; height: 22px; color: #D97706; flex-shrink: 0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <h3 class="modal-title" style="margin: 0;">Reset Demonstration Baseline</h3>
+        </div>
+        <button class="modal-close" onclick="closeResetConfirmModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.55; margin-bottom: 1rem;">
+          You are requesting to restore the demonstration baseline.
+        </p>
+        <div class="alert alert-warning" style="margin-bottom: 1.15rem; font-size: 0.825rem; line-height: 1.55;">
+          <strong>Scope of Reset Operation:</strong><br>
+          &bull; <strong>Mock Mode:</strong> Restores in-memory personas, simulated deletion petitions, and temporary judicial hold freezes to factory seed.<br>
+          &bull; <strong>Live Mode:</strong> Re-initializes client session tokens. Live Oracle 26ai database records, statutory tables, and audit ledgers remain completely intact and unmodified.
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">
+          This operation does not delete or alter any permanent database schema.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeResetConfirmModal()">Cancel</button>
+        <button type="button" class="btn btn-warning" onclick="executeConfirmedReset()">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Firebase Admin Authentication Gate (Live Mode Only) -->
+  <div class="admin-auth-gate" id="adminFirebaseAuthGate" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="adminAuthGateTitle">
+    <div class="admin-auth-card">
+      <div class="admin-auth-badge">
+        <svg style="width: 13px; height: 13px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Firebase Admin Authentication</span>
+      </div>
+      <div class="admin-auth-header">
+        <div class="brand-logo-icon">AL</div>
+        <div>
+          <h2 id="adminAuthGateTitle" style="margin: 0; font-size: 1.15rem; color: var(--text-primary);">Compliance Admin Sign-In</h2>
+          <p style="margin: 0.2rem 0 0; font-size: 0.8rem; color: var(--text-muted);">
+            Verify Compliance Administrator identity to access live Oracle 26ai governance controls.
+          </p>
+        </div>
+      </div>
+
+      <div id="firebaseSetupNotice" class="admin-auth-setup-box" style="display: none;">
+        <strong>Firebase Console Setup Required</strong><br>
+        Firebase Web credentials are not configured yet (`AURORA_FIREBASE_PROJECT_ID`, `AURORA_FIREBASE_API_KEY`, `AURORA_FIREBASE_AUTH_DOMAIN`).
+        Complete setup in Firebase Console, enable Email/Password or Google sign-in, authorize `localhost`, and update `backend/.env` (or gitignored `frontend/admin-panel/firebase-config.js`).
+      </div>
+
+      <div id="firebaseAuthError" class="admin-auth-error" style="display: none;"></div>
+
+      <form id="firebaseAdminLoginForm" onsubmit="handleFirebaseEmailSignIn(event)">
+        <div class="form-group">
+          <label class="form-label" for="firebaseAdminEmail">Administrator Email</label>
+          <input type="email" id="firebaseAdminEmail" class="form-control" placeholder="ayush.thakur@aurora.local" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="firebaseAdminPassword">Password</label>
+          <input type="password" id="firebaseAdminPassword" class="form-control" placeholder="Enter Firebase password" required autocomplete="current-password">
+        </div>
+        <button type="submit" id="firebaseEmailSignInBtn" class="btn btn-primary" style="width: 100%;">
+          Sign In with Firebase Email
+        </button>
+      </form>
+
+      <div class="admin-auth-divider"><span>OR</span></div>
+
+      <button type="button" id="firebaseGoogleSignInBtn" class="btn btn-secondary" style="width: 100%;" onclick="handleFirebaseGoogleSignIn()">
+        Sign In with Google (Firebase)
+      </button>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.15rem; padding-top: 0.9rem; border-top: 1px solid var(--border-subtle); gap: 0.5rem;">
+        <a href="../index.html" class="btn btn-secondary btn-sm">Portal Hub</a>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="window.AuroraAPI.toggleMode()">Switch to Mock Demo Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../shared/mock-data.js"></script>
+  <script src="../shared/api.js"></script>
+  <script src="firebase-admin-auth.js"></script>
+  <script src="admin-panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+﻿-- ====================================================================
+-- AURORA LEDGER: HISTORICAL DATABASE REFERENCE - TRIGGERS
+-- Extracted from CP_PROJECT@FREEPDB1 (Read-Only Reference Artifact)
+-- ====================================================================
+-- --------------------------------------------------------------------
+-- TRIGGER: TRG_AUDIT_LOGS_IMMUTABLE
+-- --------------------------------------------------------------------
+ CREATE OR REPLACE EDITIONABLE TRIGGER "CP_PROJECT"."TRG_AUDIT_LOGS_IMMUTABLE" BEFORE UPDATE OR DELETE ON AUDIT_LOGS FOR EACH ROW BEGIN -- Enforce immutability of audit records. -- Standard DML UPDATE and DELETE operations are strictly prohibited. -- Note: Administrative database superusers with ALTER TABLE privileges -- could disable triggers, but this enforces integrity against all application -- and standard database sessions. RAISE_APPLICATION_ERROR( -20050, 'Compliance Violation: AUDIT_LOGS records are immutable. Modification (UPDATE) and deletion (DELETE) are prohibited.' ); END; / ALTER TRIGGER "CP_PROJECT"."TRG_AUDIT_LOGS_IMMUTABLE" ENABLE;  
+
+-- --------------------------------------------------------------------
+-- TRIGGER: TRG_RETENTION_RULES_AUDIT
+-- --------------------------------------------------------------------
+ CREATE OR REPLACE EDITIONABLE TRIGGER "CP_PROJECT"."TRG_RETENTION_RULES_AUDIT" AFTER INSERT OR UPDATE OR DELETE ON RETENTION_RULES FOR EACH ROW DECLARE V_ACTION_TYPE    VARCHAR2(50); V_ACTION_DETAILS VARCHAR2(500); V_ACTOR_ID	     NUMBER; V_REASON	     VARCHAR2(300); BEGIN -- Determine DML event type and capture old/new values IF INSERTING THEN V_ACTION_TYPE	 := 'RETENTION_RULE_CREATED'; V_ACTION_DETAILS := 'Created retention rule for ' || :NEW.DATA_TYPE || ': retention_days=' || :NEW.RETENTION_DAYS || ', is_active=' || :NEW.IS_ACTIVE; V_ACTOR_ID	 := :NEW.UPDATED_BY; V_REASON	 := :NEW.POLICY_PURPOSE;  ELSIF UPDATING THEN V_ACTION_TYPE	 := 'RETENTION_RULE_UPDATED'; V_ACTION_DETAILS := 'Updated retention rule for ' || :NEW.DATA_TYPE || ': retention_days (' || :OLD.RETENTION_DAYS || ' -> ' || :NEW.RETENTION_DAYS || ')' || ', is_active (' || :OLD.IS_ACTIVE || ' -> ' || :NEW.IS_ACTIVE || ')'; V_ACTOR_ID	 := :NEW.UPDATED_BY; V_REASON	 := :NEW.POLICY_PURPOSE;  ELSIF DELETING THEN V_ACTION_TYPE	 := 'RETENTION_RULE_DELETED'; V_ACTION_DETAILS := 'Deleted retention rule for ' || :OLD.DATA_TYPE || ' (previously retention_days=' || :OLD.RETENTION_DAYS || ', is_active=' || :OLD.IS_ACTIVE || ')'; V_ACTOR_ID	 := NULL; V_REASON	 := 'Policy removed from active configuration.'; END IF;  -- Directly insert the audit trail record into AUDIT_LOGS. -- This INSERT succeeds because TRG_AUDIT_LOGS_IMMUTABLE restricts only UPDATE and DELETE. INSERT INTO AUDIT_LOGS ( REQUEST_ID, ACTION_TYPE, ACTION_DETAILS, ACTION_TIMESTAMP, ACTOR_USER_ID, AFFECTED_USER_ID, ACTION_REASON ) VALUES ( NULL, V_ACTION_TYPE, SUBSTR(V_ACTION_DETAILS, 1, 500), CURRENT_TIMESTAMP, V_ACTOR_ID, NULL, SUBSTR(V_REASON, 1, 300) );  END; / ALTER TRIGGER "CP_PROJECT"."TRG_RETENTION_RULES_AUDIT" ENABLE;  
+
+
